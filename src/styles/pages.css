@@ -1,0 +1,413 @@
+/* =========================================================
+   Sayfaya özgü kompozisyonlar
+   ========================================================= */
+
+/* ---------- Grup ana sayfa hero ---------- */
+.grouphero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--paper-warm);
+  border-bottom: 1px solid var(--line);
+}
+
+.grouphero__wash {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+.grouphero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+      120% 90% at 12% 8%,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(255, 255, 255, 0.82) 42%,
+      rgba(255, 255, 255, 0.4) 100%
+    ),
+    linear-gradient(180deg, transparent 55%, var(--paper-warm) 100%);
+}
+
+.grouphero__inner {
+  padding-block: clamp(4rem, 11vw, 9.5rem) clamp(3rem, 7vw, 6rem);
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+@media (min-width: 1020px) {
+  .grouphero__inner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+    align-items: end;
+  }
+}
+
+.grouphero__title {
+  font-size: clamp(2.6rem, 7.2vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.grouphero__title em {
+  display: block;
+  font-style: italic;
+  font-variation-settings: "SOFT" 40, "WONK" 1;
+  color: var(--gold-600);
+}
+
+.grouphero__meta {
+  display: grid;
+  gap: 1.6rem;
+  border-left: 1px solid var(--line-strong);
+  padding-left: clamp(1.2rem, 3vw, 2.2rem);
+}
+
+.grouphero__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 1rem;
+}
+
+.grouphero__stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  line-height: 1;
+  color: var(--navy-800);
+  font-weight: 500;
+}
+
+.grouphero__stat span {
+  font-size: var(--step--2);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+}
+
+/* ---------- Kurum seçim kartları ---------- */
+.pillars {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+@media (min-width: 900px) {
+  .pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pillar {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(420px, 52vw, 560px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.8rem, 4vw, 3rem);
+  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--line);
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+
+.pillar:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+
+.pillar__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease);
+}
+
+.pillar:hover .pillar__img {
+  transform: scale(1.05);
+}
+
+.pillar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: opacity 0.6s var(--ease);
+}
+
+.pillar--okul::after {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 20, 42, 0.35) 0%,
+    rgba(7, 20, 42, 0.68) 48%,
+    rgba(7, 20, 42, 0.93) 100%
+  );
+}
+
+.pillar--kurs::after {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 41, 60, 0.34) 0%,
+    rgba(8, 41, 60, 0.68) 48%,
+    rgba(8, 41, 60, 0.94) 100%
+  );
+}
+
+.pillar__logo {
+  height: 62px;
+  width: auto;
+  margin-bottom: auto;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.pillar__logo--chip {
+  background: #fff;
+  padding: 0.6rem 0.85rem;
+  height: 62px;
+}
+
+.pillar__kicker {
+  font-size: var(--step--2);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.9rem;
+}
+
+.pillar__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  line-height: 1.08;
+  color: #fff;
+  margin-bottom: 0.85rem;
+}
+
+.pillar__text {
+  font-size: var(--step--1);
+  line-height: 1.65;
+  max-width: 46ch;
+  margin-bottom: 1.5rem;
+}
+
+.pillar__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.6rem;
+}
+
+.pillar__tags span {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------- Kurum ana sayfa hero ---------- */
+.insthero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--brand-deep);
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.insthero__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+}
+
+.insthero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+      95deg,
+      color-mix(in srgb, var(--brand-deep) 92%, transparent) 0%,
+      color-mix(in srgb, var(--brand-deep) 72%, transparent) 52%,
+      color-mix(in srgb, var(--brand-deep) 40%, transparent) 100%
+    );
+}
+
+.insthero__inner {
+  padding-block: clamp(4rem, 10vw, 8.5rem);
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+@media (min-width: 1000px) {
+  .insthero__inner {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+    align-items: end;
+  }
+}
+
+.insthero__title {
+  color: #fff;
+  font-size: clamp(2.3rem, 6vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.insthero__title em {
+  font-style: italic;
+  font-variation-settings: "SOFT" 40, "WONK" 1;
+  color: var(--accent);
+}
+
+.insthero__lede {
+  font-size: var(--step-1);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 54ch;
+  margin-top: 1.5rem;
+}
+
+.insthero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.2rem;
+}
+
+.insthero__side {
+  display: grid;
+  gap: 1.15rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  padding-left: clamp(1.2rem, 3vw, 2.2rem);
+}
+
+.insthero__fact {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.insthero__fact strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1;
+  color: #fff;
+  font-weight: 500;
+}
+
+.insthero__fact span {
+  font-size: var(--step--2);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+}
+
+.insthero__logo {
+  height: 70px;
+  width: auto;
+  margin-bottom: 1.6rem;
+  object-fit: contain;
+  object-position: left;
+}
+
+.insthero__logo--chip {
+  background: #fff;
+  padding: 0.7rem 0.95rem;
+  height: 66px;
+  align-self: start;
+  justify-self: start;
+}
+
+/* ---------- Kademe / program başlık şeridi ---------- */
+.levelmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem 1rem 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: var(--step--2);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.levelmark__glyph {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+/* ---------- Kurucu / kişi kartı ---------- */
+.person {
+  display: grid;
+  gap: 1.6rem;
+  align-items: center;
+}
+
+@media (min-width: 720px) {
+  .person {
+    grid-template-columns: auto 1fr;
+    gap: 2.2rem;
+  }
+}
+
+.person__initials {
+  width: 108px;
+  height: 108px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  color: var(--brand);
+  background: var(--surface);
+}
+
+/* ---------- Harita ---------- */
+.map {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 320px;
+  border: 1px solid var(--line);
+  filter: grayscale(0.35) contrast(1.02);
+}
+
+/* ---------- 404 ---------- */
+.notfound {
+  min-height: 62vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 1.4rem;
+  padding-block: 5rem;
+}
+
+.notfound__code {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 14vw, 9rem);
+  line-height: 0.9;
+  color: var(--brand);
+  opacity: 0.15;
+}

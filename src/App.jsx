@@ -1,91 +1,82 @@
-import { useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout.jsx'
 
-// Statik içerik — bileşen dışında tutularak her render'da yeniden oluşması önlenir
-const SCHOOLS = ['Anaokulu', 'İlkokul', 'Ortaokul', 'Lise']
+/* Grup */
+import Home from './pages/Home.jsx'
+import GrupHakkimizda from './pages/GrupHakkimizda.jsx'
+import GrupKurumlar from './pages/GrupKurumlar.jsx'
+import GrupIletisim from './pages/GrupIletisim.jsx'
+import NotFound from './pages/NotFound.jsx'
 
-function App() {
-  const [email, setEmail] = useState('')
-  const [submitted, setSubmitted] = useState(false)
+/* Okul — Tarabya Yıldız Koleji */
+import OkulHome from './pages/okul/OkulHome.jsx'
+import OkulHakkimizda from './pages/okul/OkulHakkimizda.jsx'
+import OkulAkademik from './pages/okul/OkulAkademik.jsx'
+import OkulOkulOncesi from './pages/okul/OkulOkulOncesi.jsx'
+import OkulIlkokul from './pages/okul/OkulIlkokul.jsx'
+import OkulOrtaokul from './pages/okul/OkulOrtaokul.jsx'
+import OkulCiftDilli from './pages/okul/OkulCiftDilli.jsx'
+import OkulKampus from './pages/okul/OkulKampus.jsx'
+import OkulFizikiYapi from './pages/okul/OkulFizikiYapi.jsx'
+import OkulKurallar from './pages/okul/OkulKurallar.jsx'
+import OkulAtaturk from './pages/okul/OkulAtaturk.jsx'
+import OkulSSS from './pages/okul/OkulSSS.jsx'
+import OkulKayitBurs from './pages/okul/OkulKayitBurs.jsx'
+import OkulIletisim from './pages/okul/OkulIletisim.jsx'
 
-  function handleSubmit(e) {
-    e.preventDefault()
-    if (email.trim()) setSubmitted(true)
-  }
+/* Kurs — Zekeriyaköy Nazmi Arıkan Fen Bilimleri */
+import KursHome from './pages/kurs/KursHome.jsx'
+import KursHakkimizda from './pages/kurs/KursHakkimizda.jsx'
+import KursProgramlar from './pages/kurs/KursProgramlar.jsx'
+import KursProgramDetay from './pages/kurs/KursProgramDetay.jsx'
+import KursRehberlik from './pages/kurs/KursRehberlik.jsx'
+import KursBasarilar from './pages/kurs/KursBasarilar.jsx'
+import KursIletisim from './pages/kurs/KursIletisim.jsx'
 
+export default function App() {
   return (
-    <div className="page">
-      <div className="frame" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
-      <div className="glow" aria-hidden="true" />
-      <span className="watermark" aria-hidden="true">ZE</span>
+    <BrowserRouter>
+      <Routes>
+        {/* Grup */}
+        <Route element={<Layout context="grup" />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/hakkimizda" element={<GrupHakkimizda />} />
+          <Route path="/kurumlarimiz" element={<GrupKurumlar />} />
+          <Route path="/iletisim" element={<GrupIletisim />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
 
-      <header className="header reveal" style={{ '--d': '0ms' }}>
-        <a className="brand" href="/" aria-label="Zekeriyaköy Eğitim — Ana sayfa">
-          <span className="monogram">ZE</span>
-          <span className="wordmark">
-            Zekeriyaköy <em>Eğitim</em>
-          </span>
-        </a>
-        <span className="location">İstanbul · Zekeriyaköy</span>
-      </header>
+        {/* Okul */}
+        <Route path="/okul" element={<Layout context="okul" />}>
+          <Route index element={<OkulHome />} />
+          <Route path="hakkimizda" element={<OkulHakkimizda />} />
+          <Route path="akademik" element={<OkulAkademik />} />
+          <Route path="okul-oncesi" element={<OkulOkulOncesi />} />
+          <Route path="ilkokul" element={<OkulIlkokul />} />
+          <Route path="ortaokul" element={<OkulOrtaokul />} />
+          <Route path="cift-dilli-egitim" element={<OkulCiftDilli />} />
+          <Route path="kampus-olanaklari" element={<OkulKampus />} />
+          <Route path="fiziki-yapi" element={<OkulFizikiYapi />} />
+          <Route path="okul-kurallari" element={<OkulKurallar />} />
+          <Route path="ataturk-kosesi" element={<OkulAtaturk />} />
+          <Route path="sss" element={<OkulSSS />} />
+          <Route path="kayit-burs" element={<OkulKayitBurs />} />
+          <Route path="iletisim" element={<OkulIletisim />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
 
-      <main className="main">
-        <p className="overline reveal" style={{ '--d': '120ms' }}>
-          ZEKERİYAKÖY EĞİTİM KURUMLARI
-        </p>
-
-        <h1 className="headline">
-          <span className="reveal" style={{ '--d': '220ms' }}>Çok</span>{' '}
-          <em className="reveal" style={{ '--d': '320ms' }}>yakında</em>
-          <span className="dot reveal" style={{ '--d': '400ms' }}>.</span>
-        </h1>
-
-        <p className="lede reveal" style={{ '--d': '480ms' }}>
-          Köklü bir eğitim anlayışını çağdaş bir vizyonla buluşturuyoruz.
-          Okullarımız ve programlarımızla ilgili detayları çok yakında
-          burada paylaşacağız.
-        </p>
-
-        <div className="schools reveal" style={{ '--d': '600ms' }}>
-          <span className="schools-label">OKULLARIMIZ</span>
-          <ul className="schools-list">
-            {SCHOOLS.map((school) => (
-              <li key={school}>{school}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="notify reveal" style={{ '--d': '720ms' }}>
-          {submitted ? (
-            <p className="notify-success" role="status">
-              Teşekkürler — açılış duyurularımızdan ilk siz haberdar olacaksınız.
-            </p>
-          ) : (
-            <form className="notify-form" onSubmit={handleSubmit}>
-              <label className="visually-hidden" htmlFor="email">
-                E‑posta adresiniz
-              </label>
-              <input
-                id="email"
-                type="email"
-                required
-                placeholder="E‑posta adresiniz"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-              <button type="submit">Haber Ver</button>
-            </form>
-          )}
-          <p className="notify-hint">Açılış duyurularından ilk siz haberdar olun.</p>
-        </div>
-      </main>
-
-      <footer className="footer reveal" style={{ '--d': '840ms' }}>
-        <span>© 2026 Zekeriyaköy Eğitim Kurumları</span>
-        <a href="mailto:info@zekeriyakoyegitim.com">info@zekeriyakoyegitim.com</a>
-      </footer>
-    </div>
+        {/* Kurs */}
+        <Route path="/kurs" element={<Layout context="kurs" />}>
+          <Route index element={<KursHome />} />
+          <Route path="hakkimizda" element={<KursHakkimizda />} />
+          <Route path="programlar" element={<KursProgramlar />} />
+          <Route path="programlar/:slug" element={<KursProgramDetay />} />
+          <Route path="rehberlik" element={<KursRehberlik />} />
+          <Route path="basarilarimiz" element={<KursBasarilar />} />
+          <Route path="iletisim" element={<KursIletisim />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
-
-export default App
