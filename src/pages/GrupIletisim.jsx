@@ -3,7 +3,14 @@ import Reveal from '../components/Reveal.jsx'
 import { SectionHead, Btn } from '../components/ui.jsx'
 import { InfoGrid, MapEmbed, SocialRow } from '../components/ContactInfo.jsx'
 import ContactForm from '../components/ContactForm.jsx'
-import { OKUL, KURS } from '../data/site.js'
+import { GROUP, OKUL, KURS } from '../data/site.js'
+
+/** Ortak formda kurum, seçilen konunun önekinden belirlenir. */
+function kurumFromSubject(subject) {
+  if (subject?.startsWith('Okul')) return OKUL.name
+  if (subject?.startsWith('Kurs')) return KURS.name
+  return GROUP.name
+}
 
 export default function GrupIletisim() {
   return (
@@ -58,6 +65,7 @@ export default function GrupIletisim() {
             </div>
             <Reveal delay={120}>
               <ContactForm
+                kurum={kurumFromSubject}
                 title="Bilgi talebi"
                 subjectOptions={[
                   'Okul — Kayıt & Burs',

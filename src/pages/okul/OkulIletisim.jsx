@@ -55,6 +55,7 @@ export default function OkulIletisim() {
             </div>
             <Reveal delay={120}>
               <ContactForm
+                kurum={OKUL.name}
                 title="Sizi arayalım"
                 subjectOptions={[
                   'Kayıt bilgisi',

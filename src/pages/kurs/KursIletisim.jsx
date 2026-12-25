@@ -54,6 +54,7 @@ export default function KursIletisim() {
             </div>
             <Reveal delay={120}>
               <ContactForm
+                kurum={KURS.name}
                 title="Randevu / bilgi formu"
                 levelOptions={KURS_PROGRAMS.map((p) => p.title)}
                 submitLabel="Randevu Talep Et"

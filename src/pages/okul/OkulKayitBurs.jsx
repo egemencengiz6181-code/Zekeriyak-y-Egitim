@@ -59,6 +59,7 @@ export default function OkulKayitBurs() {
             </div>
             <Reveal delay={120}>
               <ContactForm
+                kurum={OKUL.name}
                 title="Bursluluk sınavı başvuru formu"
                 levelOptions={d.levels}
                 submitLabel="Başvuruyu Gönder"

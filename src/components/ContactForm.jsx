@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import { Btn } from './ui.jsx'
+import { trackLead } from '../lib/leadTracking.js'
 
 /**
  * İletişim / ön başvuru formu.
  * Backend bağlanana kadar gönderim yerel olarak doğrulanır.
+ * `kurum`: dönüşümde basılacak kurum adı ya da seçilen konudan adı döndüren fonksiyon.
  */
 export default function ContactForm({
+  kurum,
   title = 'Bize yazın',
   subjectOptions,
   levelOptions,
@@ -16,7 +19,14 @@ export default function ContactForm({
 
   function handleSubmit(e) {
     e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    // Backend bağlandığında aşağıdakiler yalnızca başarılı yanıttan sonra çalışmalı.
     setSent(true)
+    trackLead({
+      kurum: typeof kurum === 'function' ? kurum(data.get('subject')) : kurum,
+      phone: data.get('phone'),
+      email: data.get('email'),
+    })
   }
 
   if (sent) {
